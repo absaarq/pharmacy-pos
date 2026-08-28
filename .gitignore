@@ -1,0 +1,31 @@
+# --- Secrets / licensing (NEVER commit these) ---
+private_key.pem
+public_key.pem
+license.lic
+private_key.txt
+*.pem
+
+# --- Runtime data ---
+pharmacy.db
+*.db
+.device_id
+receipts/
+__pycache__/
+
+# --- Python ---
+venv/
+.venv/
+env/
+*.pyc
+__pycache__/
+
+# --- Build output ---
+build/
+dist/
+*.spec
+.DS_Store
+
+# --- Stray / unrelated downloads ---
+*.apk
+pharmacy_pos_with_receipts/
+pharmacy_pos_with_receipts.zip

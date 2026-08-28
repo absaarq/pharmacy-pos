@@ -1,0 +1,60 @@
+# build-windows.yml
+#
+# WHERE THIS FILE MUST GO:
+# Create this exact folder path in your project and put this file there:
+#   POS/.github/workflows/build-windows.yml
+#
+# HOW TO USE (one-time setup):
+# 1. Create a free account at github.com if you don't have one.
+# 2. Create a new repository (can be Private) called e.g. "pharmacy-pos".
+# 3. In Terminal, inside your POS folder:
+#      git init
+#      git add .
+#      git commit -m "initial commit"
+#      git branch -M main
+#      git remote add origin https://github.com/YOUR_USERNAME/pharmacy-pos.git
+#      git push -u origin main
+# 4. Go to your repo on github.com -> "Actions" tab.
+#    It will automatically start building the Windows .exe (takes ~3-5 min).
+# 5. When it's green/finished, click the completed run -> under
+#    "Artifacts" download "PharmacyPOS-Windows" -> unzip it.
+# 6. Inside is PharmacyPOS.exe -- copy that whole folder to any Windows
+#    PC and double-click PharmacyPOS.exe. No Python install needed there.
+#
+# To rebuild after future changes: just "git add . && git commit -m
+# 'update' && git push" again -- it rebuilds automatically every push.
+
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:      # lets you also trigger it manually from the Actions tab
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install pyinstaller
+
+      - name: Build EXE
+        run: |
+          pyinstaller --name "PharmacyPOS" --windowed --onedir --clean --noconfirm main.py
+
+      - name: Upload built app as downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PharmacyPOS-Windows
+          path: dist/PharmacyPOS
